@@ -5,7 +5,7 @@ import pandas as pd
 
 
 # Ruta de la carpeta que deseas listar
-ruta_carpeta = "bautizo_alan"
+ruta_carpeta = "boda_manuela_y_luis"
 
 
 
