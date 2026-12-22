@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería de Imágenes</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .galeria {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 10px;
+        }
+        .galeria div {
+            width: 220px;
+            margin: 10px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        .galeria img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <h1>Galería de Imágenes</h1>
+    <div class="galeria" id="galeria"></div>
+
+    <script>
+        // Lista de imágenes dentro de la carpeta "imagenes"
+        const imagenes = [
+            // Añade más imágenes según sea necesario
+            'DSC_0095.jpg',
+            'DSC_0096.jpg',
+            'DSC_0097.jpg',
+            'DSC_0098.jpg',
+            'DSC_0099.jpg',
+            'DSC_0100.jpg',
+            'DSC_0101.jpg',
+            'DSC_0102.jpg',
+            'DSC_0103.jpg',
+            'DSC_0105.jpg',
+            'DSC_0106.jpg',
+            'DSC_0107.jpg',
+            'DSC_0108.jpg',
+            'DSC_0109.jpg',
+            'DSC_0110.jpg',
+            'DSC_0112.jpg',
+            'DSC_0113.jpg',
+            'DSC_0114.jpg',
+            'DSC_0115.jpg',
+            'DSC_0116.jpg',
+            'DSC_0117.jpg',
+            'DSC_0118.jpg',
+            'DSC_0120.jpg',
+            'DSC_0121.jpg',
+            'DSC_0123.jpg',
+            'DSC_0124.jpg',
+            'DSC_0125.jpg',
+            'DSC_0126.jpg',
+            'DSC_0127.jpg',
+            'DSC_0129.jpg',
+            'DSC_0130.jpg',
+            'DSC_0131.jpg',
+            'DSC_0132.jpg',
+            'DSC_0135.jpg',
+            'DSC_0136.jpg',
+            'DSC_0137.jpg',
+            'DSC_0138.jpg',
+            'DSC_0139.jpg',
+            'DSC_0141.jpg',
+            'DSC_0142.jpg',
+            'DSC_0143.jpg',
+            'DSC_0145.jpg',
+            'DSC_0146.jpg',
+            'DSC_0147.jpg',
+            'DSC_0149.jpg',
+            'DSC_0151.jpg',
+            'DSC_0152.jpg',
+            'DSC_0153.jpg',
+            'DSC_0155.jpg',
+            'DSC_0156.jpg',
+            'DSC_0158.jpg',
+            'DSC_0159.jpg',
+            'DSC_0160.jpg',
+            'DSC_0166.jpg',
+            'DSC_0167.jpg',
+            'DSC_0168.jpg',
+            'DSC_0169.jpg',
+            'DSC_0170.jpg',
+            'DSC_0171.jpg',
+            'DSC_0172.jpg',
+            'DSC_0173.jpg',
+            'DSC_0174.jpg',
+            'DSC_0175.jpg',
+            'DSC_0177.jpg',
+            'DSC_0178.jpg',
+            'DSC_0179.jpg',
+            'DSC_0180.jpg',
+            'DSC_0181.jpg',
+            'DSC_0182.jpg',
+            'DSC_0183.jpg',
+            'DSC_0184.jpg',
+            'DSC_0185.jpg',
+            'DSC_0186.jpg',
+            'DSC_0187.jpg',
+            'DSC_0188.jpg',
+            'DSC_0189.jpg',
+            'DSC_0190.jpg',
+            'DSC_0191.jpg',
+            'DSC_0192.jpg',
+            'DSC_0193.jpg',
+            'DSC_0194.jpg',
+            'DSC_0195.jpg',
+            'DSC_0196.jpg',
+            'DSC_0197.jpg',
+            'DSC_0199.jpg',
+            'DSC_0200.jpg',
+            'DSC_0201.jpg',
+            'DSC_0202.jpg',
+            'DSC_0203.jpg',
+            'DSC_0204.jpg',
+            'DSC_0205.jpg',
+            'DSC_0206.jpg',
+            'DSC_0215.jpg',
+            'DSC_0216.jpg',
+            'DSC_0218.jpg',
+            'DSC_0219.jpg',
+            'DSC_0220.jpg',
+            'DSC_0221.jpg',
+            'DSC_0222.jpg',
+            'DSC_0223.jpg',
+            'DSC_0224.jpg',
+            'DSC_0225.jpg',
+            'DSC_0226.jpg',
+            'DSC_0228.jpg',
+            'DSC_0229.jpg',
+            'DSC_0230.jpg',
+            'DSC_0231.jpg',
+            'DSC_0233.jpg',
+            'DSC_0234.jpg',
+            'DSC_0235.jpg',
+            'DSC_0236.jpg',
+            'DSC_0239.jpg',
+            'DSC_0240.jpg',
+            'DSC_0241.jpg',
+            'DSC_0242.jpg',
+            'DSC_0243.jpg',
+            'DSC_0244.jpg',
+            'DSC_0245.jpg',
+            'DSC_0246.jpg',
+            'DSC_0247.jpg',
+            'DSC_0248.jpg',
+            'DSC_0252.jpg',
+            'DSC_0253.jpg',
+            'DSC_0255.jpg',
+            'DSC_0256.jpg',
+            'DSC_0257.jpg',
+            'DSC_0258.jpg',
+            'DSC_0259.jpg',
+            'DSC_0260.jpg',
+            'DSC_0261.jpg',
+            'DSC_0262.jpg',
+            'DSC_0263.jpg',
+            'DSC_0264.jpg',
+            'DSC_0265.jpg',
+            'DSC_0266.jpg',
+            'DSC_0267.jpg',
+            'DSC_0268.jpg',
+            'DSC_0269.jpg',
+            'MG_0000.jpg',
+            'MG_00006.jpg',
+            'MG_0002.jpg',
+            'MG_0003.jpg',
+            'MG_0004.jpg',
+            'MG_0005.jpg',
+            'MG_0007.jpg',
+            'MG_0008.jpg',
+            'MG_0009.jpg',
+            'MG_0010.jpg',
+            'MG_0011.jpg',
+            'MG_0012.jpg',
+            'MG_0013.jpg',
+            'MG_0022.jpg',
+            'MG_0023.jpg',
+            'MG_0025.jpg',
+            'MG_0026.jpg',
+            'MG_0027.jpg',
+            'MG_0029.jpg',
+            'MG_0031.jpg',
+            'MG_0032.jpg',
+            'MG_0040.jpg',
+            'MG_0041.jpg',
+            'MG_0043.jpg',
+            'MG_0045.jpg',
+            'MG_0046.jpg',
+            'MG_0049.jpg',
+            'MG_0050.jpg',
+            'MG_0052.jpg',
+            'MG_0053.jpg',
+            'MG_0055.jpg',
+            'MG_0057.jpg',
+            'MG_0058.jpg',
+            'MG_0059.jpg',
+            'MG_0062.jpg',
+            'MG_0063.jpg',
+            'MG_0064.jpg',
+            'MG_0065.jpg',
+            'MG_0066.jpg',
+            'MG_0067.jpg',
+            'MG_0068.jpg',
+            'MG_0070.jpg',
+            'MG_0071.jpg',
+            'MG_0072.jpg',
+            'MG_0073.jpg',
+            'MG_0074.jpg',
+            'MG_0075.jpg',
+            'MG_0076.jpg',
+            'MG_0077.jpg',
+            'MG_0078.jpg',
+            'MG_0079.jpg',
+            'MG_0080.jpg',
+            'MG_0081.jpg',
+            'MG_0082.jpg',
+            'MG_0084.jpg',
+            'MG_0086.jpg',
+            'MG_0088.jpg',
+            'MG_0089.jpg',
+            'MG_0090.jpg',
+            'MG_0091.jpg',
+            'MG_0092.jpg',
+            'MG_0093.jpg'
+
+        ];
+
+        // Seleccionar el contenedor de la galería
+        const galeria = document.getElementById('galeria');
+
+        // Recorrer la lista de imágenes y generar las etiquetas <img>
+        imagenes.forEach(function(imagen) {
+            const divElement = document.createElement('div'); // Contenedor para cada imagen
+            const imgElement = document.createElement('img');
+            imgElement.setAttribute('data-src', imagen); // Ruta de imagen diferida
+            imgElement.alt = 'Imagen';
+            imgElement.classList.add('lazy'); // Añadir clase para identificarlas
+            divElement.appendChild(imgElement);
+            galeria.appendChild(divElement);
+        });
+
+        // Implementar lazy loading con Intersection Observer
+        const lazyImages = document.querySelectorAll('.lazy');
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    img.src = img.getAttribute('data-src');
+                    img.removeAttribute('data-src'); // Limpieza de atributo
+                    observer.unobserve(img); // Dejar de observar esta imagen
+                }
+            });
+        });
+
+        lazyImages.forEach(img => observer.observe(img));
+    </script>
+</body>
+</html>
